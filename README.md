@@ -2,8 +2,8 @@
 
 An agent that scans public news sources for recent FMCG (Fast-Moving Consumer Goods) M&A and investment activity, removes duplicate/near-duplicate coverage, filters for genuine relevance, checks basic source credibility, and produces a short, skimmable newsletter — plus the raw data behind it.
 
-**Demo app:** `<add link once deployed — see Deployment>`
-**Source code:** `<add link once pushed — this repo>`
+**Demo app:** https://fmcg-intelligence-pipeline.vercel.app
+**Source code:** https://github.com/sidsharmaa/fmcg-intelligence-pipeline
 
 ---
 
@@ -36,7 +36,7 @@ Full architectural detail — every module, every data schema, every design trad
 
 ## 3. Try it
 
-**Live demo:** `<add link>` — click "Run Pipeline" to trigger a real run, or browse the most recent run's results (Dashboard, Pipeline Explorer, Deal Intelligence, Analytics).
+**Live demo:** https://fmcg-intelligence-pipeline.vercel.app — click "Run Pipeline" to trigger a real run, or browse the most recent run's results (Dashboard, Pipeline Explorer, Deal Intelligence, Analytics).
 
 **Run it yourself** — see §11.
 
@@ -109,8 +109,8 @@ These files are committed as-is (not gitignored) precisely because they're grade
 
 ## 10. Deployment
 
-- **Frontend** (`app/`) — deployed to **Vercel** as a static Vite build. `VITE_API_BASE_URL` is set at build time (Vercel project env var) to the deployed backend's URL.
-- **Backend** (`api/`) — deployed to **Render** as a persistent web service (not serverless — it spawns the pipeline as a long-lived subprocess and tracks its state in memory, which needs one continuously-running process; see [`architecture.md`](./architecture.md#5-api-layer-api) for why). Same `.env` keys as local (`NEWS_API_KEY`, `GNEWS_API_KEY`, `LLM_API_KEY`) are set as Render environment variables.
+- **Frontend** (`app/`) — deployed to **Vercel**: https://fmcg-intelligence-pipeline.vercel.app. `VITE_API_BASE_URL` is set at build time (Vercel project env var) to the deployed backend's URL.
+- **Backend** (`api/`) — deployed to **Render**: https://fmcg-deal-intelligence-api.onrender.com. A persistent web service (not serverless — it spawns the pipeline as a long-lived subprocess and tracks its state in memory, which needs one continuously-running process; see [`architecture.md`](./architecture.md#5-api-layer-api) for why). Same `.env` keys as local (`NEWS_API_KEY`, `GNEWS_API_KEY`, `LLM_API_KEY`) plus `ALLOWED_ORIGINS` (set to the Vercel URL above, for CORS) are set as Render environment variables.
 - Exact deploy configs: [`vercel.json`](./app/vercel.json) (frontend) and [`render.yaml`](./render.yaml) (backend).
 - **A live "Run Pipeline" button on a public demo link spends real API quota on every click** — the backend enforces a cooldown between runs (see `api/services.py`) specifically to bound that exposure; it is not unlimited.
 
