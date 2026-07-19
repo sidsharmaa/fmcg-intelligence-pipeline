@@ -1,0 +1,51 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+app/dist/
+
+# Data & outputs are committed intentionally — they are graded deliverables
+# (raw/cleaned/scored JSON+CSV, newsletter docx/xlsx/pptx). Do not ignore them.
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE / AI tooling
+.idea/
+.vscode/
+.claude/
+.cursor/
+*.swp
+*.swo
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Internal planning docs / working notes — not part of the deliverable
+docs/planning/
+
+# Logs
+*.log
+logs/

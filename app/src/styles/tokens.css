@@ -1,0 +1,120 @@
+/* Design tokens — Light mode first (docs/frontend/02.md) */
+
+:root {
+  /* Surfaces */
+  --color-background: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+
+  /* Borders */
+  --color-border: #e2e8f0;
+  --color-border-muted: #f1f5f9;
+
+  /* Text */
+  --color-text-primary: #0f172a;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #ffffff;
+
+  /* Accent (blue — primary actions / navigation) */
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+
+  /* Semantic */
+  --color-success: #16a34a;
+  --color-success-soft: #dcfce7;
+  --color-warning: #ca8a04;
+  --color-warning-soft: #fef9c3;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+  --color-info: #0284c7;
+  --color-info-soft: #e0f2fe;
+
+  /* AI / LLM (purple — reserved for generated content) */
+  --color-ai: #7c3aed;
+  --color-ai-soft: #ede9fe;
+
+  /* Radius scale (only 4 values) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-2: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-3: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-4: 0 16px 40px rgba(15, 23, 42, 0.16);
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --header-height: 56px;
+  --content-max-width: 1280px;
+  --content-wide-max-width: 1440px;
+}
+
+.dark {
+  --color-background: #0b1220;
+  --color-surface: #111827;
+  --color-surface-elevated: #1f2937;
+
+  --color-border: #273449;
+  --color-border-muted: #1e293b;
+
+  --color-text-primary: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #0f172a;
+
+  --color-accent: #3b82f6;
+  --color-accent-hover: #60a5fa;
+
+  --color-success: #22c55e;
+  --color-success-soft: #14532d;
+  --color-warning: #eab308;
+  --color-warning-soft: #422006;
+  --color-danger: #f87171;
+  --color-danger-soft: #450a0a;
+  --color-info: #38bdf8;
+  --color-info-soft: #0c4a6e;
+
+  --color-ai: #a78bfa;
+  --color-ai-soft: #2e1065;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-4: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}

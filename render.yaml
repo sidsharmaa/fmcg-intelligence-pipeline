@@ -1,0 +1,33 @@
+# Render Blueprint — deploys the FastAPI backend (api/) as a persistent web
+# service. Not deployable to Vercel: /api/execution/start spawns a long-lived
+# subprocess and tracks it in in-memory state, which needs one continuously
+# running process (see architecture.md §5).
+#
+# Usage: Render dashboard -> New -> Blueprint -> point at this repo. Render
+# reads this file automatically. After the first deploy, set the `sync: false`
+# env vars below in the Render dashboard (Environment tab) — they are secrets
+# and are intentionally not stored in this file / the repo.
+services:
+  - type: web
+    name: fmcg-deal-intelligence-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: NEWS_API_KEY
+        sync: false
+      - key: GNEWS_API_KEY
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: gpt-4o-mini
+      - key: LLM_API_BASE_URL
+        value: https://api.openai.com/v1
+      - key: ALLOWED_ORIGINS
+        sync: false # set to the deployed Vercel frontend URL, e.g. https://fmcg-deal-intelligence.vercel.app
+      - key: PIPELINE_COOLDOWN_SECONDS
+        value: "300"
